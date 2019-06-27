@@ -1,92 +1,60 @@
 [![Build Status](https://travis-ci.com/leeroywking-401-advanced-javascript/lab1.svg?branch=master)](https://travis-ci.com/leeroywking-401-advanced-javascript/lab1)
 
-# Node Ecosystem
+# LAB: Node Ecosystem
 
-## Learning Objectives
-* setup a NodeJS Package using npm
-* create commonjs modules
-* to create unit tests for synchronous Javascript code
-* use to test driven development methodologies
-* connect their github repository to travis-ci for hot build testing
-* describe and define continuous integration and continuous delivery
-* configure TravisCI to run their tests on all pushes to GitHub
+## Before You Begin
 
-## Outline
+* Create a new git repository
 
-### Use Your Computer Like A Developer
-It's time to unlearn any bad computer usage habits that you may have developed in your pre-programmer years. It is critical that you keep your file system organized. 
-Writing code is difficult enough, don't allow your problem to be finding code on the file system. You should come up with a system for naming files - don't deviate from it! Keep all of your projects in one place and always use version control. Use git best practices, even when you are working on personal projects! Use the command line whenever possible.  In the long run, these techniques will save you many hours of time.
+* Copy the contents of this `lab` folder into that repository at the root level
 
-### File Naming Tips
-Name all of your files using kabob-case ("-" separated words). Don't use uppercase letters, unless you want the file to appear first when you run `ls`. In git projects, it is standard to capitalize **README.md** for this reason.
+* Initialize this lab folder as a new node module, install your dependencies, setup your npm script commands, and pull in your config files
 
-### NodeJS
-NodeJS is an open source framework for writing Javascript on your operating system. It is compromised of the **V8** Javascript runtime and the **NodeAPIs**. V8 supports many features in the latest version of Javascript, called ES6 (or ES2015), which has added many new syntax features and optimizations. **V8** is the Javascript runtime developed for the Chrome browser and is written in C and C++. The Node APIs are written in C, C++, and Javascript. Node was developed to enable developers to easily write code with asynchronous input and output (I/O). In many other languages, asynchronous I/O creates a lot of work for developers and can be error prone. NodeJS uses an event loop driven and non-blocking architecture - this enables NodeJS to have very low overhead when it is not running.
+* Setup the package.json file to run lint checks and tests against the greet and arithmetic modules
 
-### package.json
-The `package.json` file is used to describe and configure a NodeJS package. The only two fields that are required by a package.json are `name` and `version` but we often use `npm init` or `npm init -y` to automate the creation of this file. If a package has external dependencies, they are listed by name and version under the fields `dependencies` and `devDependencies`. If the package depends on an external package to run, the external package should be listed under `dependencies`. If the external package is only needed in development (like a testing framework), it should be listed under `devDependencies`. `package.json` files can have a `scripts` field where keys can be associated with unix commands. This gives us the ability to create custom automation scripts.  NPM scripts have the added benefit that they can run any command line utility (CLI) defined in a dependency, without globally installing the CLI on you operating system.
+#### Getting Started
+In the `start_code` folder, there is a partial implementation of both the arithmetic and greet modules.
 
-### Semantic Versioning
-The NodeJS/NPM community follows semantic versioning (semver). Semantic versioning describes how to manage version changes to a software product. Semver formats the version number using a `MAJOR.MINOR.PATCH` construct. You should change a MAJOR version when you make incompatible API changes, a MINOR version when you add functionality in a backwards-compatible manner, or a PATCH version when you make backwards-compatible bug fixes.
+In the `root` folder, you'll find a file called `index.js` that wires in the arithmetic module and attempts to run functions imported from them.
 
-### CommonJS modules
-NodeJS supports CommonJS modules.  These modules enables developers with the ability to organize their code into small files that define specific functionality. This plays a huge role in allowing Javascript developers to build large and scalable applications. In a CommonJS module, anything that is assigned to `module.exports` can be accessible to another module through invoking the `require` function. The `require` function expects a relative or absolute path to the module being imported, like `require('./relative/path/to/the/module.js')`. CommonJS modules can not be co-dependent, meaning that if module "A" requires module "B" then "B" can not also require "A".
+In the `__tests__` folder, you'll find a file called `arithmetic.test.js` that wires in the arithmetic module but does no tests.
 
-### Test Driven Development
-Test driven development (TDD) is a methodology for writing code. It relies on a very short development cycle, which means that it expects developers to create small and testable features. TDD can speed up development time, validate the integrity of new code, and help developers understand their goals. TDD is broken down into three steps - red, green, and refactor.
+## Requirements
 
-###### RED
-Make a plan for the code that needs to be written. Write tests that will run your code and check for expected behaviors. At this point, if you run your tests, they should fail (red).
-
-###### GREEN
-Write code to pass the specifications of your tests, without making it perfect. If you succeed, when you run your tests, they should pass (green).
-
-###### REFACTOR
-Refactor your code for speed, memory optimization, and most importantly **readability**. Your tests should still pass after this step.
-
-### Running Tests
-- Install `jest` and `eslint` as dependencies
-- Install a valid .eslintrc.json file in your project
-- Edit your package.json to include test commands (see below)
-- Run `npm test` in your project to run your test suite
-- Run `npm run test-watch` in your project to continually test your code as you develop.
-
-**package.json**
-``` javascript
-  ...
-  "scripts": {
-    "start": "node index.js",
-    "lint": "eslint **/*.js",
-    "test": "jest --verbose --coverage",
-    "test-watch": "jest --watchAll --verbose --coverage"
-  },
-  ...
-
-```
+#### Implementation
+* Use the `index.js` file to both "greet" and perform "math" operations using the imported functions from the 2 modules
+* `console.log()` the return values
 
 
-### Continuous Integration
-Continuous Integration (CI) is the process of regularly merging individually developed features of code into a shared repository as frequently as they are made. In the most basic setup, a team could simply use git to merge code into a master branch. However more advanced CI patterns can be developed. These patterns can automate static analysis (lining), running unit and integration tests, testing platform support, enforcing code reviews, and much more.
+#### Part 1: Arithmetic Module
 
-### Continuous Delivery
-Continuous Delivery (CD) is the process of deploying software in short cycles by ensuring that software can be deployed at any time. CD pairs very will with advanced CI setups that help ensure the core product is always a stable code base.
+* Add support for multiply and divide (be careful to not divide by zero!)
+* Refactor the add, subtract, multiply to allow for an array of params so that you can do deeper calculations
+* DRY the code by externalizing any type checking or argument validation from your methods
 
-### TravisCI
-Travis CI is a hosted and distributed continuous integration service (CI) that is most often used to build and test software projects hosted on GitHub.
+***Software Engineering Note!***
+*Externalizing type checking and argument validation is a good exersize in refactoring code*
 
-Travis CI is configured by adding a file named `.travis.yml` to the root directory of the repository. This file specifies the programming language used, the desired building and testing environment and various other parameters.
+---
 
-Once you have this file, create an account at travis-ci.com (login with your github account information) and install the "travis-ci" app into your github account when prompted. Travis will automatically pull your code and run your tests on every push.
+### Part 2: Greet Module
+Create a NodeJS module in the `lib` directory named `greet.js`.  This module should export a single function.
+* The `greet` function should have a single parameter (arity of one) that should expect a string as it's input
+* The `greet` function should return the input name, concatenated with "hello ": eg. ("hello susan")
+* The `greet` function should return `null` if the input is not a string
 
-##### Example .travis.yml
+## Testing
+*Arithmetic Module* 
+* Use the faker module to randomize input
+* Test each method for proper use (invoked with number arguments)
+* Test each method for improper use (invoked with one or more non-number arguments)
 
-``` javascript
-  language: node_js
-  node_js:
-    - 'stable'
-  script:
-    - npm test
-    - npm run lint
-```
+*Greet Module*
+* Use the faker module to randomize input
+* Write a test that expects the greet module to return `null` when you supply non-string values
+* Write a test the expects the greet module to return `'hello world'`
+  * This should happen when invoked with `'world'` as the first argument
 
 
+### Assignemnt Submission Instructions
+Refer to the the [lab submission instructions](../../../reference/submission-instructions/labs/README.md) for the complete lab submission process and expectations
